@@ -45,7 +45,7 @@ test('native locale links, scroll offsets, and visible keyboard focus remain ava
 
 test('both locales show the same publish-day effective date, outside the body copy', () => {
   assert.ok(page.header.split('\n').includes(
-    '<span lang="zh-CN">更新与生效日期：2026年11月13日</span> / <span lang="en">Updated and effective: November 13, 2026</span>',
+    '<span lang="zh-CN">更新与生效日期：2026年12月14日</span> / <span lang="en">Updated and effective: December 14, 2026</span>',
   ))
   assert.doesNotMatch(zh + en + page.description, /预览|尚未生效|[Pp]review|[Nn]ot yet effective/)
   assert.doesNotMatch(zh + en, /\b20\d{2}[-年/]\d|Effective date:|生效日期：/)
@@ -128,7 +128,7 @@ test('copy preserves opt-in, local data, actual AI chain, and deletion limitatio
 })
 
 test('discloses full food list for Ask Sooner and barcode hints with remembered names', () => {
-  assert.match(zh, /当前的食物清单（最多 200 项）/)
+  assert.match(zh, /当前的食物清单（最多 200 项/)
   assert.match(zh, /而不只是问题提到的食物/)
   assert.match(en, /current food list \(up to 200 items\), not only foods mentioned/)
   assert.match(zh, /条码数字和对应名称[\s\S]*手机上记住的名称[\s\S]*不一定出现在照片里/)
@@ -145,17 +145,34 @@ test('barcode cache periods are reuse limits, not deletion promises', () => {
   assert.doesNotMatch(en, /results for 180 days, or an unsuccessful lookup for 14 days/)
 })
 
-test('daily limits: separate, Beijing time, used-up request reached the server, last 3 rounds', () => {
+test('daily limits: separate, Beijing time, used-up request reached the server, persistent 24-turn chats', () => {
   assert.match(zh, /分开计算，一样用完不影响另一样；「每天」按北京时间算/)
   assert.match(zh, /这一次的照片或问题已经到了我们的服务器，但不会再转给 AI/)
   assert.match(zh, /包括用掉最后一次时），到北京时间当天 24 点前不再发出这一类内容/)
-  assert.equal((zh.match(/最近 3 轮对话/g) ?? []).length, 2)
-  assert.doesNotMatch(zh, /最近几轮对话|当天次数用完时，我们的服务器不会再把照片转给 AI/)
+  assert.match(zh, /当前对话之前的问答（单段对话最多 24 轮，且续聊时会重发该对话开始时记录的食物清单与偏好以及后续变化）/)
+  assert.doesNotMatch(zh, /最近 3 轮对话|最近几轮对话|当天次数用完时，我们的服务器不会再把照片转给 AI/)
   assert.match(en, /counted separately, so running out of one doesn't affect the other\. Days are counted in Beijing time\./)
   assert.match(en, /that photo or question has already reached our server, but it isn't passed on to AI/)
   assert.match(en, /including when the last use is spent\), it stops sending that kind of content until midnight Beijing time/)
-  assert.equal((en.match(/the last 3 rounds of conversation/g) ?? []).length, 2)
-  assert.doesNotMatch(en, /recent conversation turns|our server no longer passes photos to AI/)
+  assert.match(en, /earlier messages in the current chat \(up to 24 user turns per chat, including the food list and preferences captured when that chat started plus later changes\)/)
+  assert.doesNotMatch(en, /last 3 rounds of conversation|recent conversation turns|our server no longer passes photos to AI/)
+})
+
+test('M1/M2/M3: Apple Health on-device TDEE, nutrition facts, preferences/memories, and Vertex-hosted models', () => {
+  assert.match(zh, /Apple 健康权限是可选且只读的/)
+  assert.match(zh, /原始的 Apple 健康读数[\s\S]*立即丢弃，不会写入本机数据库，也不会发送给任何服务器或 AI/)
+  assert.match(zh, /已保存的营养成分、配料表和致敏原/)
+  assert.match(zh, /饮食与厨房偏好及已确认的个人记忆/)
+  assert.match(zh, /DeepSeek V4\.1 Flash/)
+  assert.match(zh, /Google Vertex AI/)
+  assert.match(zh, /不会改走其他通道/)
+  assert.match(en, /Apple Health access is optional and read-only/)
+  assert.match(en, /Raw Apple Health readings[\s\S]*discarded as soon as the sheet closes and are never saved to the app's local database or sent to any server or AI/)
+  assert.match(en, /saved nutrition facts, ingredient lists, and allergens/)
+  assert.match(en, /saved Diet & Kitchen preferences and confirmed personal notes/)
+  assert.match(en, /DeepSeek V4\.1 Flash/)
+  assert.match(en, /Google Vertex AI/)
+  assert.match(en, /Requests are not routed to any other provider/)
 })
 
 test('TF13: barcode device verification, hedged AI request, no device-ID-free barcode claim', () => {
