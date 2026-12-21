@@ -6,7 +6,7 @@ lang: en
 
 # *趁鲜 / Sooner* <span lang="zh-CN">隐私政策</span> / <span lang="en">Privacy Policy</span>
 
-<span lang="zh-CN">更新与生效日期：2026年12月14日</span> / <span lang="en">Updated and effective: December 14, 2026</span>
+<span lang="zh-CN">更新与生效日期：2026年12月21日</span> / <span lang="en">Updated and effective: December 21, 2026</span>
 
 <nav aria-label="语言 / Language">
   <a href="#zh" lang="zh-CN">中文</a>
@@ -38,9 +38,9 @@ App 不请求定位、通讯录或麦克风权限，也不会把拍摄的照片�
 
 ### 条码查询
 
-查询商品名时，App 把条码数字发送给我们的服务器，不附上食物清单。查询手机上没有记住的条码时，还会附上下方「设备验证与每日次数」所说的设备验证；服务器据此按设备统计每天查询了几个新条码，但不记录是哪些条码。服务器先查缓存，未命中时查询极速数据（阿里云市场），必要时再查询 Open Food Facts，只取得商品名称和品牌。我们发给这两家服务的查询内容是条码数字，不是你的照片或清单。
+查询商品名时，App 把条码数字发送给我们的服务器，不附上食物清单。查询手机上没有记住的条码时，还会附上下方「设备验证与每日次数」所说的设备验证；服务器据此按设备统计每天查询了几个新条码，但不记录是哪些条码。服务器先查缓存，未命中时查询极速数据（阿里云市场）取得商品名称和品牌；未命中时再查询 Open Food Facts，除商品名称和品牌外，如该公开库收录了营养成分、配料表或致敏原信息也会一并返回。我们发给这两家服务的查询内容只有条码数字，不包含你的照片或清单。
 
-服务器缓存条码对应的名称和品牌：查到结果的缓存有效期为 180 天，查不到的为 14 天；过期后再次查询会重新获取结果。过期不代表记录已经删除，目前没有为这类缓存设置自动删除期限。这些缓存不与某个人或设备关联。网络请求本身也会产生 IP 地址等连接信息，见下方服务商说明。[Open Food Facts 隐私政策](https://world.openfoodfacts.org/privacy)。
+服务器缓存条码对应的名称、品牌以及来自 Open Food Facts 的公开营养和配料信息：查到结果的缓存有效期为 180 天，查不到的为 14 天；过期后再次查询会重新获取结果。过期不代表记录已经删除，目前没有为这类缓存设置自动删除期限。这些缓存不与某个人或设备关联。网络请求本身也会产生 IP 地址等连接信息，见下方服务商说明。[Open Food Facts 隐私政策](https://world.openfoodfacts.org/privacy)。
 
 ### 你选择使用的 AI
 
@@ -119,9 +119,9 @@ The app does not request location, contacts, or microphone access, and does not 
 
 ### Barcode lookup
 
-To look up a product name, the app sends the barcode number to our server without your food list. For a barcode not remembered on your phone, the request also carries the device verification described under "Device verification and daily limits" below; the server uses it to count how many new barcodes each device looks up per day, but does not record which barcodes. The server checks its cache, then queries 极速数据 (Jisu Data, through Alibaba Cloud Marketplace) and, when needed, Open Food Facts for the product name and brand. The query content we send to these two services is the barcode number, not your photos or food list.
+To look up a product name, the app sends the barcode number to our server without your food list. For a barcode not remembered on your phone, the request also carries the device verification described under "Device verification and daily limits" below; the server uses it to count how many new barcodes each device looks up per day, but does not record which barcodes. The server checks its cache, then queries 极速数据 (Jisu Data, through Alibaba Cloud Marketplace) for the product name and brand and, when that misses, Open Food Facts for the product name, brand, and any available public nutrition facts, ingredient lists, and allergen tags. The query content we send to these two services is only the barcode number, not your photos or food list.
 
-The server caches barcode-to-name and brand results. Successful lookup results are reused for up to 180 days, and unsuccessful results for 14 days. After that, a new lookup fetches a fresh result. Expiry does not delete the stored entry; these cache records currently have no automatic deletion period. They are not linked to a person or device. Network connections also expose technical information such as IP addresses, as explained below. [Open Food Facts Privacy Policy](https://world.openfoodfacts.org/privacy).
+The server caches barcode-to-name, brand, and any Open Food Facts public nutrition and ingredient results. Successful lookup results are reused for up to 180 days, and unsuccessful results for 14 days. After that, a new lookup fetches a fresh result. Expiry does not delete the stored entry; these cache records currently have no automatic deletion period. They are not linked to a person or device. Network connections also expose technical information such as IP addresses, as explained below. [Open Food Facts Privacy Policy](https://world.openfoodfacts.org/privacy).
 
 ### AI you choose to use
 

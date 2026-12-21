@@ -45,7 +45,7 @@ test('native locale links, scroll offsets, and visible keyboard focus remain ava
 
 test('both locales show the same publish-day effective date, outside the body copy', () => {
   assert.ok(page.header.split('\n').includes(
-    '<span lang="zh-CN">更新与生效日期：2026年12月14日</span> / <span lang="en">Updated and effective: December 14, 2026</span>',
+    '<span lang="zh-CN">更新与生效日期：2026年12月21日</span> / <span lang="en">Updated and effective: December 21, 2026</span>',
   ))
   assert.doesNotMatch(zh + en + page.description, /预览|尚未生效|[Pp]review|[Nn]ot yet effective/)
   assert.doesNotMatch(zh + en, /\b20\d{2}[-年/]\d|Effective date:|生效日期：/)
@@ -139,9 +139,11 @@ test('discloses full food list for Ask Sooner and barcode hints with remembered 
 test('barcode cache periods are reuse limits, not deletion promises', () => {
   assert.match(zh, /缓存有效期为 180 天，查不到的为 14 天/)
   assert.match(zh, /过期不代表记录已经删除，目前没有为这类缓存设置自动删除期限/)
+  assert.match(zh, /来自 Open Food Facts 的公开营养和配料信息/)
   assert.doesNotMatch(zh, /保存 180 天|保存 14 天/)
   assert.match(en, /reused for up to 180 days, and unsuccessful results for 14 days/)
   assert.match(en, /Expiry does not delete the stored entry; these cache records currently have no automatic deletion period/)
+  assert.match(en, /Open Food Facts public nutrition and ingredient results/)
   assert.doesNotMatch(en, /results for 180 days, or an unsuccessful lookup for 14 days/)
 })
 
